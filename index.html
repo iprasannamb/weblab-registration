@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Registration | PES Institute of Technology and Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Hanken+Grotesk:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>PES Institute of Technology and Management – Student Registration</h1>
+  </header>
+
+  <main>
+    <form id="registration-form" class="card" method="POST" action="register.php">
+      <h2>Enter your details</h2>
+      <p class="intro">All fields are required.</p>
+
+      <div class="form-grid">
+        <div class="field" data-field="full_name">
+          <label for="full_name">Full name</label>
+          <input class="control" type="text" id="full_name" name="full_name" maxlength="100" autocomplete="name" aria-describedby="full_name-error" required>
+          <p class="error" id="full_name-error"></p>
+        </div>
+
+        <div class="field" data-field="email">
+          <label for="email">Email</label>
+          <input class="control" type="email" id="email" name="email" autocomplete="email" aria-describedby="email-error" required>
+          <p class="error" id="email-error"></p>
+        </div>
+
+        <div class="field" data-field="phone">
+          <label for="phone">Phone (10 digits)</label>
+          <input class="control" type="tel" id="phone" name="phone" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" autocomplete="tel-national" aria-describedby="phone-error" required>
+          <p class="error" id="phone-error"></p>
+        </div>
+
+        <div class="field" data-field="dob">
+          <label for="dob">Date of birth</label>
+          <input class="control" type="date" id="dob" name="dob" autocomplete="bday" aria-describedby="dob-error" required>
+          <p class="error" id="dob-error"></p>
+        </div>
+
+        <fieldset class="field wide" data-field="gender" aria-describedby="gender-error">
+          <legend>Gender</legend>
+          <div class="control options">
+            <label><input type="radio" name="gender" value="Male" required> Male</label>
+            <label><input type="radio" name="gender" value="Female"> Female</label>
+            <label><input type="radio" name="gender" value="Other"> Other</label>
+          </div>
+          <p class="error" id="gender-error"></p>
+        </fieldset>
+
+        <!-- The gender, branch and semester values must match the lists in register.php -->
+        <div class="field" data-field="branch">
+          <label for="branch">Branch</label>
+          <select class="control" id="branch" name="branch" aria-describedby="branch-error" required>
+            <option value="">Select your branch</option>
+            <option>Computer Science and Engineering</option>
+            <option>Information Science and Engineering</option>
+            <option>Electronics and Communication Engineering</option>
+            <option>Electrical and Electronics Engineering</option>
+            <option>Mechanical Engineering</option>
+            <option>Civil Engineering</option>
+          </select>
+          <p class="error" id="branch-error"></p>
+        </div>
+
+        <div class="field" data-field="semester">
+          <label for="semester">Semester</label>
+          <select class="control" id="semester" name="semester" aria-describedby="semester-error" required>
+            <option value="">Select your semester</option>
+            <option>1</option>
+            <option>2</option>
+            <option>3</option>
+            <option>4</option>
+            <option>5</option>
+            <option>6</option>
+            <option>7</option>
+            <option>8</option>
+          </select>
+          <p class="error" id="semester-error"></p>
+        </div>
+
+        <div class="field wide" data-field="address">
+          <label for="address">Address</label>
+          <textarea class="control" id="address" name="address" rows="3" maxlength="200" autocomplete="street-address" aria-describedby="address-error address-counter" required></textarea>
+          <div class="below">
+            <p class="error" id="address-error"></p>
+            <p class="counter" id="address-counter"><span id="address-count">0</span>/200</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="button" type="submit">Submit</button>
+        <button class="button outline" type="reset">Reset</button>
+      </div>
+    </form>
+  </main>
+
+  <footer class="site-footer">
+    <p>Developed by Prasanna, 4PM24CS102</p>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
